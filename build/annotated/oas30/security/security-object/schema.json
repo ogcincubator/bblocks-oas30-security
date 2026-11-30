@@ -55,5 +55,11 @@
         "application/yaml": "https://myapiserver.com/oaslocation"
       }
     }
-  ]
+  ],
+  "x-bblocks-metadata": {
+    "itemIdentifier": "ogc.oas30.security.security-object",
+    "register": "https://ogcincubator.github.io/bblocks-oas30-security/build/register.json",
+    "version": "0.1",
+    "dateOfLastChange": "2026-04-08"
+  }
 }

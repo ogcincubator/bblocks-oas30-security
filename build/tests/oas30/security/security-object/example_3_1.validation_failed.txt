@@ -1,5 +1,5 @@
 Validation report for ogc.oas30.security.security-object - Security Object Schema
-Generated 2026-06-19T08:49:55.797127+00:00
+Generated 2026-11-30T12:01:17.235145+00:00
 === Files ===
 Using https://greeting.i7es.click/api from examples
 === End Files ===
@@ -10,20 +10,20 @@ Using https://greeting.i7es.click/api from examples
 ValidationError: Additional properties are not allowed ('components', 'externalDocs', 'info', 'openapi', 'paths', 'servers' were unexpected)
 
 Failed validating 'additionalProperties' in schema:
-    {'$id': 'https://example.com/schemas/definition-ref.schema.json',
-     '$schema': 'https://json-schema.org/draft/2020-12/schema',
+    {'$schema': 'https://json-schema.org/draft/2020-12/schema',
+     '$id': 'https://example.com/schemas/definition-ref.schema.json',
+     'title': 'API Definition Locations',
+     'type': 'object',
      'additionalProperties': False,
-     'examples': [{'definition': {'application/json': 'https://myapiserver.com/oaslocation'}},
-                  {'definition': {'application/yaml': 'https://myapiserver.com/oaslocation'}},
-                  {'definition': {'application/json': 'https://myapiserver.com/oaslocation',
-                                  'application/yaml': 'https://myapiserver.com/oaslocation'}}],
-     'properties': {'definition': {'additionalProperties': False,
-                                   'anyOf': [{'required': ['application/json']},
-                                             {'required': ['application/yaml']}],
+     'required': ['definition'],
+     'properties': {'definition': {'type': 'object',
                                    'description': 'Media-type keyed '
                                                   'locations of the API '
                                                   'definition.',
-                                   'properties': {'application/json': {'description': 'Absolute '
+                                   'additionalProperties': False,
+                                   'properties': {'application/json': {'type': 'string',
+                                                                       'format': 'uri',
+                                                                       'description': 'Absolute '
                                                                                       'URI '
                                                                                       'to '
                                                                                       'the '
@@ -31,10 +31,10 @@ Failed validating 'additionalProperties' in schema:
                                                                                       'definition '
                                                                                       'in '
                                                                                       'JSON '
-                                                                                      'form.',
+                                                                                      'form.'},
+                                                  'application/yaml': {'type': 'string',
                                                                        'format': 'uri',
-                                                                       'type': 'string'},
-                                                  'application/yaml': {'description': 'Absolute '
+                                                                       'description': 'Absolute '
                                                                                       'URI '
                                                                                       'to '
                                                                                       'the '
@@ -42,244 +42,62 @@ Failed validating 'additionalProperties' in schema:
                                                                                       'definition '
                                                                                       'in '
                                                                                       'YAML '
-                                                                                      'form.',
-                                                                       'format': 'uri',
-                                                                       'type': 'string'}},
-                                   'type': 'object'}},
-     'required': ['definition'],
-     'title': 'API Definition Locations',
-     'type': 'object'}
+                                                                                      'form.'}},
+                                   'anyOf': [{'required': ['application/json']},
+                                             {'required': ['application/yaml']}]}},
+     'examples': [{'definition': {'application/json': 'https://myapiserver.com/oaslocation'}},
+                  {'definition': {'application/yaml': 'https://myapiserver.com/oaslocation'}},
+                  {'definition': {'application/json': 'https://myapiserver.com/oaslocation',
+                                  'application/yaml': 'https://myapiserver.com/oaslocation'}}],
+     'x-bblocks-metadata': {'itemIdentifier': 'ogc.oas30.security.security-object',
+                            'register': 'https://ogcincubator.github.io/bblocks-oas30-security/build/register.json',
+                            'version': '0.1',
+                            'dateOfLastChange': '2026-04-08'}}
 
 On instance:
-    {'components': {'parameters': {},
-                    'responses': {},
-                    'schemas': {'Error': {'properties': {'detail': {'description': 'A '
-                                                                                   'human-readable '
-                                                                                   'explanation '
-                                                                                   'specific '
-                                                                                   'to '
-                                                                                   'this '
-                                                                                   'occurrence '
-                                                                                   'of '
-                                                                                   'the '
-                                                                                   'problem',
-                                                                    'example': 'Error '
-                                                                               'invoking '
-                                                                               'target '
-                                                                               'function',
-                                                                    'type': 'string'},
-                                                         'title': {'description': 'A '
-                                                                                  'short, '
-                                                                                  'human-readable '
-                                                                                  'summary '
-                                                                                  'of '
-                                                                                  'the '
-                                                                                  'problem '
-                                                                                  'type',
-                                                                   'example': 'Internal '
-                                                                              'Server '
-                                                                              'Error',
-                                                                   'type': 'string'},
-                                                         'type': {'description': 'A '
-                                                                                 'URI '
-                                                                                 'reference '
-                                                                                 'that '
-                                                                                 'identifies '
-                                                                                 'the '
-                                                                                 'problem '
-                                                                                 'type',
-                                                                  'example': 'about:blank',
-                                                                  'type': 'string'}},
-                                          'required': ['type',
-                                                       'title',
-                                                       'detail'],
-                                          'type': 'object'},
-                                'Greeting': {'properties': {'greeting': {'description': 'The '
-                                                                                        'greeting '
-                                                                                        'message',
-                                                                         'example': 'Hello '
-                                                                                    'World!',
-                                                                         'type': 'string'}},
-                                             'required': ['greeting'],
-                                             'type': 'object'},
-                                'GreetingJim': {'properties': {'greeting': {'description': 'The '
-                                                                                           'greeting '
-                                                                                           'message',
-                                                                            'example': 'Hello '
-                                                                                       'Jim!',
-                                                                            'type': 'string'}},
-                                                'required': ['greeting'],
-                                                'type': 'object'},
-                                'GreetingPoint': {'properties': {'coordinates': {'description': 'A '
-                                                                                                'set '
-                                                                                                'of '
-                                                                                                'longitude, '
-                                                                                                'latitude '
-                                                                                                'coordinate '
-                                                                                                'values.',
-                                                                                 'example': '[-113.6246819, '
-                                                                                            '37.0891407]',
-                                                                                 'items': {'format': 'float',
-                                                                                           'type': 'number'},
-                                                                                 'type': 'array'},
-                                                                 'type': {'description': 'The '
-                                                                                         'type '
-                                                                                         'of '
-                                                                                         'Geometry.',
-                                                                          'enum': ['Point'],
-                                                                          'example': 'Point',
-                                                                          'type': 'string'}},
-                                                  'required': ['type',
-                                                               'coordinates'],
-                                                  'type': 'object'},
-                                'GreetingStGeorge': {'properties': {'greeting': {'description': 'The '
-                                                                                                'greeting '
-                                                                                                'message',
-                                                                                 'example': 'Hello '
-                                                                                            'to '
-                                                                                            'the '
-                                                                                            'kind '
-                                                                                            'people '
-                                                                                            'of '
-                                                                                            'St. '
-                                                                                            'George, '
-                                                                                            'Washington '
-                                                                                            'County, '
-                                                                                            'Utah, '
-                                                                                            'United '
-                                                                                            'States!',
-                                                                                 'type': 'string'}},
-                                                     'required': ['greeting'],
-                                                     'type': 'object'}},
-                    'securitySchemes': {'basicAuth': {'description': 'Basic '
-                                                                     'authentication '
-                                                                     'using '
-                                                                     'username '
-                                                                     'and '
-                                                                     'password',
-                                                      'scheme': 'basic',
-                                                      'type': 'http'}}},
-     'externalDocs': {},
-     'info': {'contact': {'email': 'support@leedahl.com',
-                          'name': 'Development Support',
-                          'url': 'https://github.com/leedahl'},
-              'description': 'An authentication protected API to '
-                             'demonstratate securing an API with a '
-                             'Personalized Hello World style Greeting.',
-              'license': {'name': 'MIT',
-                          'url': 'https://opensource.org/license/mit'},
-              'termsOfService': '',
-              'title': 'Personalized Hello World Greeting API',
-              'version': '1.0.0'},
-     'openapi': '3.0.0',
-     'paths': {'/': {'description': 'A landing page for the Personalized '
+    {'openapi': '3.0.0',
+     'paths': {'/': {'summary': 'The JSON/HTML version of a landing page '
+                                'containing links to the API '
+                                'documentation.',
+                     'description': 'A landing page for the Personalized '
                                     'Greeting API.',
-                     'get': {'deprecated': False,
+                     'parameters': [],
+                     'get': {'operationId': 'getLandingPage',
+                             'summary': 'Retrive a landing page for the '
+                                        'API.  The landing page may return '
+                                        'a HTML or JSON body with links to '
+                                        'various endpoints of the API.',
                              'description': 'Returns the landing page for '
                                             'the API',
-                             'operationId': 'getLandingPage',
+                             'tags': [],
                              'parameters': [],
                              'requestBody': {},
-                             'responses': {'200': {'content': {'application/json': {'schema': {'example': {'description': 'Contains '
+                             'responses': {'500': {'description': 'Internal '
+                                                                  'server '
+                                                                  'error',
+                                                   'content': {'application/problem+json': {'schema': {'$ref': '#/components/schemas/Error'}}}},
+                                           '200': {'description': 'Successful '
+                                                                  'response',
+                                                   'content': {'application/json': {'schema': {'type': 'object',
+                                                                                               'example': {'title': 'Portfolio '
+                                                                                                                    'of '
+                                                                                                                    'APIs',
+                                                                                                           'description': 'Contains '
                                                                                                                           'a '
                                                                                                                           'portfolio '
                                                                                                                           'listing '
                                                                                                                           'of '
                                                                                                                           'APIs.',
-                                                                                                           'links': [{'href': 'greeting.i7es.click/.well-known/api-catalog',
-                                                                                                                      'rel': 'api-catalog',
+                                                                                                           'links': [{'rel': 'api-catalog',
+                                                                                                                      'href': 'greeting.i7es.click/.well-known/api-catalog',
                                                                                                                       'title': 'Portfolio '
                                                                                                                                'of '
                                                                                                                                'APIs',
-                                                                                                                      'type': 'application/linkset+json'}],
-                                                                                                           'title': 'Portfolio '
-                                                                                                                    'of '
-                                                                                                                    'APIs'},
-                                                                                               'type': 'object'}},
-                                                               'text/html': {'schema': {'type': 'string'}}},
-                                                   'description': 'Successful '
-                                                                  'response'},
-                                           '500': {'content': {'application/problem+json': {'schema': {'$ref': '#/components/schemas/Error'}}},
-                                                   'description': 'Internal '
-                                                                  'server '
-                                                                  'error'}},
+                                                                                                                      'type': 'application/linkset+json'}]}}},
+                                                               'text/html': {'schema': {'type': 'string'}}}}},
                              'security': [],
-                             'summary': 'Retrive a landing page for the '
-                                        'API.  The landing page may return '
-                                        'a HTML or JSON body with links to '
-                                        'various endpoints of the API.',
-                             'tags': []},
-                     'parameters': [],
-                     'summary': 'The JSON/HTML version of a landing page '
-                                'containing links to the API '
-                                'documentation.'},
-               '/.well-known/{well_known_name}': {'description': 'Dot '
-                                                                 'well-known '
-                                                                 'is an '
-                                                                 'Internet '
-                                                                 'standard '
-                                                                 'for '
-                                                                 'describing '
-                                                                 'common '
-                                                                 'things '
-                                                                 'on a '
-                                                                 'website.',
-                                                  'get': {'deprecated': False,
-                                                          'description': 'Returns '
-                                                                         'specific '
-                                                                         'well-known '
-                                                                         'information '
-                                                                         'about '
-                                                                         'the '
-                                                                         'API',
-                                                          'operationId': 'getSpecificWellKnown',
-                                                          'parameters': [{'description': 'The '
-                                                                                         'name '
-                                                                                         'of '
-                                                                                         'the '
-                                                                                         'well-known '
-                                                                                         'information '
-                                                                                         'to '
-                                                                                         'retrieve.',
-                                                                          'in': 'path',
-                                                                          'name': 'well_known_name',
-                                                                          'required': True,
-                                                                          'schema': {'example': 'api-catalog',
-                                                                                     'type': 'string'}}],
-                                                          'requestBody': {},
-                                                          'responses': {'200': {'content': {'application/linkset+json': {'schema': {'example': {'linkset': [{'anchor': 'https://greeting.i7es.click',
-                                                                                                                                                             'service-desc': {'href': 'https://greeting.i7es.click/api',
-                                                                                                                                                                              'type': 'application/vnd.oai.openapi+json;version=3.0'}}]},
-                                                                                                                                    'type': 'object'}},
-                                                                                            'text/html': {'schema': {'type': 'string'}}},
-                                                                                'description': 'Successful '
-                                                                                               'response'},
-                                                                        '500': {'content': {'application/problem+json': {'schema': {'$ref': '#/components/schemas/Error'}}},
-                                                                                'description': 'Internal '
-                                                                                               'server '
-                                                                                               'error'}},
-                                                          'security': [],
-                                                          'summary': 'Some '
-                                                                     'URL '
-                                                                     'represent '
-                                                                     'well '
-                                                                     'know '
-                                                                     'Internet '
-                                                                     'services.  '
-                                                                     'Use '
-                                                                     'this '
-                                                                     'endpoint '
-                                                                     'to '
-                                                                     'retrieve '
-                                                                     'information '
-                                                                     'from '
-                                                                     'a '
-                                                                     'specified '
-                                                                     'well-known '
-                                                                     'service.',
-                                                          'tags': []},
-                                                  'parameters': [],
-                                                  'summary': 'There are '
+                             'deprecated': False}},
+               '/.well-known/{well_known_name}': {'summary': 'There are '
                                                              'may dot '
                                                              'well-known '
                                                              'specifications '
@@ -317,70 +135,106 @@ On instance:
                                                              'a list of '
                                                              'APIs that '
                                                              'Michael is '
-                                                             'developing.'},
-               '/api': {'description': 'A JSON view of the Personalized '
-                                       'Greeting API as document using the '
-                                       'OpenAPI Specification version 3.0.',
-                        'get': {'deprecated': False,
-                                'description': 'Returns information about '
-                                               'the API',
-                                'operationId': 'getApiInfo',
-                                'parameters': [],
-                                'requestBody': {},
-                                'responses': {'200': {'content': {'application/vnd.oai.openapi+json;version=3.0': {'schema': {'type': 'object'}},
-                                                                  'text/html': {'schema': {'type': 'string'}}},
-                                                      'description': 'Successful '
-                                                                     'response'},
-                                              '500': {'content': {'application/problem+json': {'schema': {'$ref': '#/components/schemas/Error'}}},
-                                                      'description': 'Internal '
-                                                                     'server '
-                                                                     'error'}},
-                                'security': [],
-                                'summary': 'The JSON representation of '
-                                           'this document.  The intent is '
-                                           'to allow developer tools '
-                                           'create code stubs to call the '
-                                           'API.',
-                                'tags': []},
-                        'parameters': [],
-                        'summary': "The intent of the 'api' endpoint is to "
+                                                             'developing.',
+                                                  'description': 'Dot '
+                                                                 'well-known '
+                                                                 'is an '
+                                                                 'Internet '
+                                                                 'standard '
+                                                                 'for '
+                                                                 'describing '
+                                                                 'common '
+                                                                 'things '
+                                                                 'on a '
+                                                                 'website.',
+                                                  'parameters': [],
+                                                  'get': {'operationId': 'getSpecificWellKnown',
+                                                          'summary': 'Some '
+                                                                     'URL '
+                                                                     'represent '
+                                                                     'well '
+                                                                     'know '
+                                                                     'Internet '
+                                                                     'services.  '
+                                                                     'Use '
+                                                                     'this '
+                                                                     'endpoint '
+                                                                     'to '
+                                                                     'retrieve '
+                                                                     'information '
+                                                                     'from '
+                                                                     'a '
+                                                                     'specified '
+                                                                     'well-known '
+                                                                     'service.',
+                                                          'description': 'Returns '
+                                                                         'specific '
+                                                                         'well-known '
+                                                                         'information '
+                                                                         'about '
+                                                                         'the '
+                                                                         'API',
+                                                          'tags': [],
+                                                          'parameters': [{'name': 'well_known_name',
+                                                                          'schema': {'type': 'string',
+                                                                                     'example': 'api-catalog'},
+                                                                          'description': 'The '
+                                                                                         'name '
+                                                                                         'of '
+                                                                                         'the '
+                                                                                         'well-known '
+                                                                                         'information '
+                                                                                         'to '
+                                                                                         'retrieve.',
+                                                                          'in': 'path',
+                                                                          'required': True}],
+                                                          'requestBody': {},
+                                                          'responses': {'500': {'description': 'Internal '
+                                                                                               'server '
+                                                                                               'error',
+                                                                                'content': {'application/problem+json': {'schema': {'$ref': '#/components/schemas/Error'}}}},
+                                                                        '200': {'description': 'Successful '
+                                                                                               'response',
+                                                                                'content': {'application/linkset+json': {'schema': {'type': 'object',
+                                                                                                                                    'example': {'linkset': [{'anchor': 'https://greeting.i7es.click',
+                                                                                                                                                             'service-desc': {'type': 'application/vnd.oai.openapi+json;version=3.0',
+                                                                                                                                                                              'href': 'https://greeting.i7es.click/api'}}]}}},
+                                                                                            'text/html': {'schema': {'type': 'string'}}}}},
+                                                          'security': [],
+                                                          'deprecated': False}},
+               '/api': {'summary': "The intent of the 'api' endpoint is to "
                                    'provide developers and development '
                                    'tools with a machine-readable '
                                    'description of the API.  The '
                                    'documentation is provided as a JSON '
                                    'document that follows version 3.0 of '
-                                   'the OpenAPI Specification.'},
-               '/conformance': {'description': 'Information about the '
-                                               'conformance requirements '
-                                               'for the Personalized '
-                                               'Greeting API.',
-                                'get': {'deprecated': False,
-                                        'description': 'Return conformance '
-                                                       'information for '
-                                                       'the API',
-                                        'operationId': 'getConformance',
-                                        'parameters': [],
-                                        'requestBody': {},
-                                        'responses': {'200': {'content': {'application/json': {'schema': {'example': {'conformsTo': ['http://www.opengis.net/spec/ogcapi-common-1/1.0/req/core']},
-                                                                                                          'type': 'object'}},
-                                                                          'text/html': {'schema': {'type': 'string'}}},
-                                                              'description': 'Successful '
-                                                                             'response'},
-                                                      '500': {'content': {'application/problem+json': {'schema': {'$ref': '#/components/schemas/Error'}}},
-                                                              'description': 'Internal '
-                                                                             'server '
-                                                                             'error'}},
-                                        'security': [],
-                                        'summary': 'This API conforms to '
-                                                   'the OGC API Common '
-                                                   'Specification and IETF '
-                                                   'RFC for Secuity.  Use '
-                                                   'this endpoint to see a '
-                                                   'list of supported '
-                                                   'conformance classes.',
-                                        'tags': []},
+                                   'the OpenAPI Specification.',
+                        'description': 'A JSON view of the Personalized '
+                                       'Greeting API as document using the '
+                                       'OpenAPI Specification version 3.0.',
+                        'parameters': [],
+                        'get': {'operationId': 'getApiInfo',
+                                'summary': 'The JSON representation of '
+                                           'this document.  The intent is '
+                                           'to allow developer tools '
+                                           'create code stubs to call the '
+                                           'API.',
+                                'description': 'Returns information about '
+                                               'the API',
+                                'tags': [],
                                 'parameters': [],
-                                'summary': 'One of the purposes of this '
+                                'requestBody': {},
+                                'responses': {'500': {'description': 'Internal '
+                                                                     'server '
+                                                                     'error',
+                                                      'content': {'application/problem+json': {'schema': {'$ref': '#/components/schemas/Error'}}}},
+                                              '200': {'description': 'Successful '
+                                                                     'response',
+                                                      'content': {'application/vnd.oai.openapi+json;version=3.0': {'schema': {'type': 'object'}},
+                                                                  'text/html': {'schema': {'type': 'string'}}}}},
+                                'security': [],
+                                'deprecated': False}},
+               '/conformance': {'summary': 'One of the purposes of this '
                                            'API is to investigate various '
                                            'ways of documenting APIs that '
                                            'conform to requirements '
@@ -389,65 +243,38 @@ On instance:
                                            'In particular, to describe '
                                            'security controls in an API.  '
                                            'Thus, this endpoint describes '
-                                           'a list of requirements.'},
-               '/conformance/{conformance_alias}': {'description': 'Information '
-                                                                   'about '
-                                                                   'a '
-                                                                   'conformance '
-                                                                   'requirement '
-                                                                   'for '
-                                                                   'the '
-                                                                   'Personalized '
-                                                                   'Greeting '
-                                                                   'API.',
-                                                    'get': {'deprecated': False,
-                                                            'description': 'Returns '
-                                                                           'specific '
-                                                                           'conformance '
-                                                                           'information '
-                                                                           'for '
-                                                                           'the '
-                                                                           'API',
-                                                            'operationId': 'getSpecificConformance',
-                                                            'parameters': [{'description': 'The '
-                                                                                           'alias '
-                                                                                           'of '
-                                                                                           'the '
-                                                                                           'conformance '
-                                                                                           'information '
-                                                                                           'to '
-                                                                                           'retrieve',
-                                                                            'in': 'path',
-                                                                            'name': 'conformance_alias',
-                                                                            'required': True,
-                                                                            'schema': {'example': 'core',
-                                                                                       'type': 'string'}}],
-                                                            'requestBody': {},
-                                                            'responses': {'200': {'content': {'text/html': {'schema': {'type': 'string'}}},
-                                                                                  'description': 'Successful '
-                                                                                                 'response'},
-                                                                          '500': {'content': {'application/problem+json': {'schema': {'$ref': '#/components/schemas/Error'}}},
-                                                                                  'description': 'Internal '
-                                                                                                 'server '
-                                                                                                 'error'}},
-                                                            'security': [],
-                                                            'summary': 'Use '
-                                                                       'this '
-                                                                       'endpoint '
-                                                                       'to '
-                                                                       'retrieve '
-                                                                       'information '
-                                                                       'about '
-                                                                       'a '
-                                                                       'specific '
-                                                                       'conformance '
-                                                                       'class '
-                                                                       'the '
-                                                                       'API '
-                                                                       'supports.',
-                                                            'tags': []},
-                                                    'parameters': [],
-                                                    'summary': 'One of the '
+                                           'a list of requirements.',
+                                'description': 'Information about the '
+                                               'conformance requirements '
+                                               'for the Personalized '
+                                               'Greeting API.',
+                                'parameters': [],
+                                'get': {'operationId': 'getConformance',
+                                        'summary': 'This API conforms to '
+                                                   'the OGC API Common '
+                                                   'Specification and IETF '
+                                                   'RFC for Secuity.  Use '
+                                                   'this endpoint to see a '
+                                                   'list of supported '
+                                                   'conformance classes.',
+                                        'description': 'Return conformance '
+                                                       'information for '
+                                                       'the API',
+                                        'tags': [],
+                                        'parameters': [],
+                                        'requestBody': {},
+                                        'responses': {'500': {'description': 'Internal '
+                                                                             'server '
+                                                                             'error',
+                                                              'content': {'application/problem+json': {'schema': {'$ref': '#/components/schemas/Error'}}}},
+                                                      '200': {'description': 'Successful '
+                                                                             'response',
+                                                              'content': {'application/json': {'schema': {'type': 'object',
+                                                                                                          'example': {'conformsTo': ['http://www.opengis.net/spec/ogcapi-common-1/1.0/req/core']}}},
+                                                                          'text/html': {'schema': {'type': 'string'}}}}},
+                                        'security': [],
+                                        'deprecated': False}},
+               '/conformance/{conformance_alias}': {'summary': 'One of the '
                                                                'purposes '
                                                                'of this '
                                                                'API is to '
@@ -487,26 +314,79 @@ On instance:
                                                                'when the '
                                                                'conformance_alias '
                                                                'is '
-                                                               'specified.  '},
-               '/documentation': {'description': 'The HTML view of the '
+                                                               'specified.  ',
+                                                    'description': 'Information '
+                                                                   'about '
+                                                                   'a '
+                                                                   'conformance '
+                                                                   'requirement '
+                                                                   'for '
+                                                                   'the '
+                                                                   'Personalized '
+                                                                   'Greeting '
+                                                                   'API.',
+                                                    'parameters': [],
+                                                    'get': {'operationId': 'getSpecificConformance',
+                                                            'summary': 'Use '
+                                                                       'this '
+                                                                       'endpoint '
+                                                                       'to '
+                                                                       'retrieve '
+                                                                       'information '
+                                                                       'about '
+                                                                       'a '
+                                                                       'specific '
+                                                                       'conformance '
+                                                                       'class '
+                                                                       'the '
+                                                                       'API '
+                                                                       'supports.',
+                                                            'description': 'Returns '
+                                                                           'specific '
+                                                                           'conformance '
+                                                                           'information '
+                                                                           'for '
+                                                                           'the '
+                                                                           'API',
+                                                            'tags': [],
+                                                            'parameters': [{'name': 'conformance_alias',
+                                                                            'schema': {'type': 'string',
+                                                                                       'example': 'core'},
+                                                                            'description': 'The '
+                                                                                           'alias '
+                                                                                           'of '
+                                                                                           'the '
+                                                                                           'conformance '
+                                                                                           'information '
+                                                                                           'to '
+                                                                                           'retrieve',
+                                                                            'in': 'path',
+                                                                            'required': True}],
+                                                            'requestBody': {},
+                                                            'responses': {'500': {'description': 'Internal '
+                                                                                                 'server '
+                                                                                                 'error',
+                                                                                  'content': {'application/problem+json': {'schema': {'$ref': '#/components/schemas/Error'}}}},
+                                                                          '200': {'description': 'Successful '
+                                                                                                 'response',
+                                                                                  'content': {'text/html': {'schema': {'type': 'string'}}}}},
+                                                            'security': [],
+                                                            'deprecated': False}},
+               '/documentation': {'summary': 'The intent of the '
+                                             'documentation endpoint is to '
+                                             'generate documentations from '
+                                             'the content of an OpenAPI '
+                                             'document.  The objective is '
+                                             'for developers to understand '
+                                             'and experiment with creating '
+                                             'authenticated personalized '
+                                             'greetings.',
+                                  'description': 'The HTML view of the '
                                                  'methods and properties '
                                                  'for the Personalized '
                                                  'Greeting API.',
-                                  'get': {'deprecated': False,
-                                          'description': 'Returns '
-                                                         'documentation '
-                                                         'for the API',
-                                          'operationId': 'getApiDocumentation',
-                                          'parameters': [],
-                                          'requestBody': {},
-                                          'responses': {'200': {'content': {'text/html': {'schema': {'type': 'string'}}},
-                                                                'description': 'Successful '
-                                                                               'response'},
-                                                        '500': {'content': {'application/problem+json': {'schema': {'$ref': '#/components/schemas/Error'}}},
-                                                                'description': 'Internal '
-                                                                               'server '
-                                                                               'error'}},
-                                          'security': [],
+                                  'parameters': [],
+                                  'get': {'operationId': 'getApiDocumentation',
                                           'summary': 'The HTML '
                                                      'representation of '
                                                      'this document.  The '
@@ -515,104 +395,50 @@ On instance:
                                                      'about the API and '
                                                      'experiment with the '
                                                      'use of the API.',
-                                          'tags': []},
-                                  'parameters': [],
-                                  'summary': 'The intent of the '
-                                             'documentation endpoint is to '
-                                             'generate documentations from '
-                                             'the content of an OpenAPI '
-                                             'document.  The objective is '
-                                             'for developers to understand '
-                                             'and experiment with creating '
-                                             'authenticated personalized '
-                                             'greetings.'},
-               '/index.html': {'description': 'A landing page for the '
+                                          'description': 'Returns '
+                                                         'documentation '
+                                                         'for the API',
+                                          'tags': [],
+                                          'parameters': [],
+                                          'requestBody': {},
+                                          'responses': {'500': {'description': 'Internal '
+                                                                               'server '
+                                                                               'error',
+                                                                'content': {'application/problem+json': {'schema': {'$ref': '#/components/schemas/Error'}}}},
+                                                        '200': {'description': 'Successful '
+                                                                               'response',
+                                                                'content': {'text/html': {'schema': {'type': 'string'}}}}},
+                                          'security': [],
+                                          'deprecated': False}},
+               '/index.html': {'summary': 'An HTML version of a landing '
+                                          'page containing links to the '
+                                          'API documentation.',
+                               'description': 'A landing page for the '
                                               'Personalized Greeting API.',
-                               'get': {'deprecated': False,
-                                       'description': 'Returns the HTML '
-                                                      'homepage for the '
-                                                      'API',
-                                       'operationId': 'getHomepage',
-                                       'parameters': [],
-                                       'requestBody': {},
-                                       'responses': {'200': {'content': {'text/html': {'schema': {'type': 'string'}}},
-                                                             'description': 'Successful '
-                                                                            'response'},
-                                                     '500': {'content': {'application/problem+json': {'schema': {'$ref': '#/components/schemas/Error'}}},
-                                                             'description': 'Internal '
-                                                                            'server '
-                                                                            'error'}},
-                                       'security': [],
+                               'parameters': [],
+                               'get': {'operationId': 'getHomepage',
                                        'summary': 'The HTML representation '
                                                   'of the Personalized '
                                                   'Greeting API Landing '
                                                   'Page.  The page '
                                                   'contains information '
                                                   'about the API.',
-                                       'tags': []},
-                               'parameters': [],
-                               'summary': 'An HTML version of a landing '
-                                          'page containing links to the '
-                                          'API documentation.'},
-               '/retrieve': {'description': 'A Hello World or Geographic '
-                                            'greeting depending on if the '
-                                            'request is GET or POST '
-                                            'operation.',
-                             'get': {'deprecated': False,
-                                     'description': 'Returns a default '
-                                                    'greeting message',
-                                     'operationId': 'getDefaultGreeting',
-                                     'parameters': [],
-                                     'requestBody': {},
-                                     'responses': {'200': {'content': {'application/json': {'schema': {'$ref': '#/components/schemas/Greeting'}}},
-                                                           'description': 'Successful '
-                                                                          'response'},
-                                                   '401': {'description': 'Unauthorized',
-                                                           'headers': {'WWW-Authenticate': {'description': 'Basic '
-                                                                                                           'authentication '
-                                                                                                           'challenge',
-                                                                                            'schema': {'type': 'string'}}}},
-                                                   '403': {'description': 'Forbidden'}},
-                                     'security': [{'basicAuth': []}],
-                                     'summary': 'Retrieve a Hello World '
-                                                'greeting response.  The '
-                                                'retrieve method '
-                                                'demonstratates the use of '
-                                                'Basic Authentication to '
-                                                'access a protected API.',
-                                     'tags': []},
-                             'parameters': [],
-                             'post': {'deprecated': False,
-                                      'description': 'Returns a greeting '
-                                                     'based on a specified '
-                                                     'location',
-                                      'operationId': 'getLocationGreeting',
-                                      'parameters': [],
-                                      'requestBody': {'content': {'application/geo+json': {'schema': {'$ref': '#/components/schemas/GreetingPoint'}}},
-                                                      'description': 'A '
-                                                                     'GeoJSON '
-                                                                     'Point '
-                                                                     'Geometry.',
-                                                      'required': True},
-                                      'responses': {'200': {'content': {'application/json': {'schema': {'$ref': '#/components/schemas/GreetingStGeorge'}}},
-                                                            'description': 'Successful '
-                                                                           'response'},
-                                                    '401': {'description': 'Unauthorized',
-                                                            'headers': {'WWW-Authenticate': {'description': 'Basic '
-                                                                                                            'authentication '
-                                                                                                            'challenge',
-                                                                                             'schema': {'type': 'string'}}}},
-                                                    '403': {'description': 'Forbidden'}},
-                                      'security': [{'basicAuth': []}],
-                                      'summary': 'Retrieve a Geographic '
-                                                 'Location based '
-                                                 'greeting.  The retrieve '
-                                                 'method demonstratates '
-                                                 'the use of Basic '
-                                                 'Authentication to access '
-                                                 'a protected API.',
-                                      'tags': []},
-                             'summary': 'An authorized user may use this '
+                                       'description': 'Returns the HTML '
+                                                      'homepage for the '
+                                                      'API',
+                                       'tags': [],
+                                       'parameters': [],
+                                       'requestBody': {},
+                                       'responses': {'500': {'description': 'Internal '
+                                                                            'server '
+                                                                            'error',
+                                                             'content': {'application/problem+json': {'schema': {'$ref': '#/components/schemas/Error'}}}},
+                                                     '200': {'description': 'Successful '
+                                                                            'response',
+                                                             'content': {'text/html': {'schema': {'type': 'string'}}}}},
+                                       'security': [],
+                                       'deprecated': False}},
+               '/retrieve': {'summary': 'An authorized user may use this '
                                         'endpoint to retrieve a JSON '
                                         'greeting to the World with a GET '
                                         'method.  An authorized user may '
@@ -627,58 +453,66 @@ On instance:
                                         'Everyone is free to sign up.  The '
                                         'code is available on GitHub at  '
                                         'https://github.com/leedahl/OGC_LandingPage '
-                                        'with an Open Source MIT license.'},
-               '/retrieve/{name}': {'description': 'A Personalized Hello '
-                                                   'World style greeting '
-                                                   'that greets the name '
-                                                   'specified in the '
-                                                   '{name} paath '
-                                                   'parameter.',
-                                    'get': {'deprecated': False,
-                                            'description': 'Returns a '
-                                                           'personalized '
-                                                           'greeting '
-                                                           'message for '
-                                                           'the specified '
-                                                           'name',
-                                            'operationId': 'getPersonalizedGreeting',
-                                            'parameters': [{'description': 'The '
-                                                                           'name '
-                                                                           'to '
-                                                                           'include '
-                                                                           'in '
-                                                                           'the '
-                                                                           'greeting',
-                                                            'in': 'path',
-                                                            'name': 'name',
-                                                            'required': False,
-                                                            'schema': {'example': 'Jim',
-                                                                       'type': 'string'}}],
-                                            'requestBody': {},
-                                            'responses': {'200': {'content': {'application/json': {'schema': {'$ref': '#/components/schemas/GreetingJim'}}},
-                                                                  'description': 'Successful '
-                                                                                 'response'},
-                                                          '401': {'description': 'Unauthorized',
-                                                                  'headers': {'WWW-Authenticate': {'description': 'Basic '
-                                                                                                                  'authentication '
-                                                                                                                  'challenge',
-                                                                                                   'schema': {'type': 'string'}}}},
-                                                          '403': {'description': 'Not '
-                                                                                 'Authorized'}},
-                                            'security': [{'basicAuth': []}],
-                                            'summary': 'Retrieve a '
-                                                       'Personalize '
-                                                       'Greeting response '
-                                                       'based on the '
-                                                       'specified name.  '
-                                                       'The endpoint is '
-                                                       'an.example of a '
-                                                       'protected endpoint '
-                                                       'using Basic '
-                                                       'Authentication.',
-                                            'tags': []},
-                                    'parameters': [],
-                                    'summary': 'An authorized user may use '
+                                        'with an Open Source MIT license.',
+                             'description': 'A Hello World or Geographic '
+                                            'greeting depending on if the '
+                                            'request is GET or POST '
+                                            'operation.',
+                             'parameters': [],
+                             'get': {'operationId': 'getDefaultGreeting',
+                                     'summary': 'Retrieve a Hello World '
+                                                'greeting response.  The '
+                                                'retrieve method '
+                                                'demonstratates the use of '
+                                                'Basic Authentication to '
+                                                'access a protected API.',
+                                     'description': 'Returns a default '
+                                                    'greeting message',
+                                     'tags': [],
+                                     'parameters': [],
+                                     'requestBody': {},
+                                     'responses': {'401': {'description': 'Unauthorized',
+                                                           'headers': {'WWW-Authenticate': {'schema': {'type': 'string'},
+                                                                                            'description': 'Basic '
+                                                                                                           'authentication '
+                                                                                                           'challenge'}}},
+                                                   '200': {'description': 'Successful '
+                                                                          'response',
+                                                           'content': {'application/json': {'schema': {'$ref': '#/components/schemas/Greeting'}}}},
+                                                   '403': {'description': 'Forbidden'}},
+                                     'security': [{'basicAuth': []}],
+                                     'deprecated': False},
+                             'post': {'operationId': 'getLocationGreeting',
+                                      'summary': 'Retrieve a Geographic '
+                                                 'Location based '
+                                                 'greeting.  The retrieve '
+                                                 'method demonstratates '
+                                                 'the use of Basic '
+                                                 'Authentication to access '
+                                                 'a protected API.',
+                                      'description': 'Returns a greeting '
+                                                     'based on a specified '
+                                                     'location',
+                                      'tags': [],
+                                      'parameters': [],
+                                      'requestBody': {'description': 'A '
+                                                                     'GeoJSON '
+                                                                     'Point '
+                                                                     'Geometry.',
+                                                      'content': {'application/geo+json': {'schema': {'$ref': '#/components/schemas/GreetingPoint'}}},
+                                                      'required': True},
+                                      'responses': {'401': {'description': 'Unauthorized',
+                                                            'headers': {'WWW-Authenticate': {'schema': {'type': 'string'},
+                                                                                             'description': 'Basic '
+                                                                                                            'authentication '
+                                                                                                            'challenge'}}},
+                                                    '200': {'description': 'Successful '
+                                                                           'response',
+                                                            'content': {'application/json': {'schema': {'$ref': '#/components/schemas/GreetingStGeorge'}}}},
+                                                    '403': {'description': 'Forbidden'}},
+                                      'security': [{'basicAuth': []}],
+                                      'deprecated': False}},
+               '/retrieve/{name}': {'summary': 'An authorized user may use '
                                                'this endpoint to retrieve '
                                                'a JSON greeting to the a '
                                                'personalized name.  The '
@@ -692,10 +526,180 @@ On instance:
                                                'on GitHub at  '
                                                'https://github.com/leedahl/OGC_LandingPage '
                                                'with an Open Source MIT '
-                                               'license.'}},
-     'servers': [{'description': 'Production server where the '
+                                               'license.',
+                                    'description': 'A Personalized Hello '
+                                                   'World style greeting '
+                                                   'that greets the name '
+                                                   'specified in the '
+                                                   '{name} paath '
+                                                   'parameter.',
+                                    'parameters': [],
+                                    'get': {'operationId': 'getPersonalizedGreeting',
+                                            'summary': 'Retrieve a '
+                                                       'Personalize '
+                                                       'Greeting response '
+                                                       'based on the '
+                                                       'specified name.  '
+                                                       'The endpoint is '
+                                                       'an.example of a '
+                                                       'protected endpoint '
+                                                       'using Basic '
+                                                       'Authentication.',
+                                            'description': 'Returns a '
+                                                           'personalized '
+                                                           'greeting '
+                                                           'message for '
+                                                           'the specified '
+                                                           'name',
+                                            'tags': [],
+                                            'parameters': [{'name': 'name',
+                                                            'schema': {'type': 'string',
+                                                                       'example': 'Jim'},
+                                                            'description': 'The '
+                                                                           'name '
+                                                                           'to '
+                                                                           'include '
+                                                                           'in '
+                                                                           'the '
+                                                                           'greeting',
+                                                            'in': 'path',
+                                                            'required': False}],
+                                            'requestBody': {},
+                                            'responses': {'401': {'description': 'Unauthorized',
+                                                                  'headers': {'WWW-Authenticate': {'schema': {'type': 'string'},
+                                                                                                   'description': 'Basic '
+                                                                                                                  'authentication '
+                                                                                                                  'challenge'}}},
+                                                          '200': {'description': 'Successful '
+                                                                                 'response',
+                                                                  'content': {'application/json': {'schema': {'$ref': '#/components/schemas/GreetingJim'}}}},
+                                                          '403': {'description': 'Not '
+                                                                                 'Authorized'}},
+                                            'security': [{'basicAuth': []}],
+                                            'deprecated': False}}},
+     'components': {'schemas': {'Error': {'type': 'object',
+                                          'required': ['type',
+                                                       'title',
+                                                       'detail'],
+                                          'properties': {'type': {'type': 'string',
+                                                                  'description': 'A '
+                                                                                 'URI '
+                                                                                 'reference '
+                                                                                 'that '
+                                                                                 'identifies '
+                                                                                 'the '
+                                                                                 'problem '
+                                                                                 'type',
+                                                                  'example': 'about:blank'},
+                                                         'title': {'type': 'string',
+                                                                   'description': 'A '
+                                                                                  'short, '
+                                                                                  'human-readable '
+                                                                                  'summary '
+                                                                                  'of '
+                                                                                  'the '
+                                                                                  'problem '
+                                                                                  'type',
+                                                                   'example': 'Internal '
+                                                                              'Server '
+                                                                              'Error'},
+                                                         'detail': {'type': 'string',
+                                                                    'description': 'A '
+                                                                                   'human-readable '
+                                                                                   'explanation '
+                                                                                   'specific '
+                                                                                   'to '
+                                                                                   'this '
+                                                                                   'occurrence '
+                                                                                   'of '
+                                                                                   'the '
+                                                                                   'problem',
+                                                                    'example': 'Error '
+                                                                               'invoking '
+                                                                               'target '
+                                                                               'function'}}},
+                                'Greeting': {'type': 'object',
+                                             'required': ['greeting'],
+                                             'properties': {'greeting': {'type': 'string',
+                                                                         'description': 'The '
+                                                                                        'greeting '
+                                                                                        'message',
+                                                                         'example': 'Hello '
+                                                                                    'World!'}}},
+                                'GreetingJim': {'type': 'object',
+                                                'properties': {'greeting': {'type': 'string',
+                                                                            'description': 'The '
+                                                                                           'greeting '
+                                                                                           'message',
+                                                                            'example': 'Hello '
+                                                                                       'Jim!'}},
+                                                'required': ['greeting']},
+                                'GreetingPoint': {'type': 'object',
+                                                  'properties': {'type': {'description': 'The '
+                                                                                         'type '
+                                                                                         'of '
+                                                                                         'Geometry.',
+                                                                          'type': 'string',
+                                                                          'enum': ['Point'],
+                                                                          'example': 'Point'},
+                                                                 'coordinates': {'description': 'A '
+                                                                                                'set '
+                                                                                                'of '
+                                                                                                'longitude, '
+                                                                                                'latitude '
+                                                                                                'coordinate '
+                                                                                                'values.',
+                                                                                 'type': 'array',
+                                                                                 'items': {'type': 'number',
+                                                                                           'format': 'float'},
+                                                                                 'example': '[-113.6246819, '
+                                                                                            '37.0891407]'}},
+                                                  'required': ['type',
+                                                               'coordinates']},
+                                'GreetingStGeorge': {'type': 'object',
+                                                     'properties': {'greeting': {'type': 'string',
+                                                                                 'description': 'The '
+                                                                                                'greeting '
+                                                                                                'message',
+                                                                                 'example': 'Hello '
+                                                                                            'to '
+                                                                                            'the '
+                                                                                            'kind '
+                                                                                            'people '
+                                                                                            'of '
+                                                                                            'St. '
+                                                                                            'George, '
+                                                                                            'Washington '
+                                                                                            'County, '
+                                                                                            'Utah, '
+                                                                                            'United '
+                                                                                            'States!'}},
+                                                     'required': ['greeting']}},
+                    'parameters': {},
+                    'responses': {},
+                    'securitySchemes': {'basicAuth': {'type': 'http',
+                                                      'description': 'Basic '
+                                                                     'authentication '
+                                                                     'using '
+                                                                     'username '
+                                                                     'and '
+                                                                     'password',
+                                                      'scheme': 'basic'}}},
+     'info': {'title': 'Personalized Hello World Greeting API',
+              'description': 'An authentication protected API to '
+                             'demonstratate securing an API with a '
+                             'Personalized Hello World style Greeting.',
+              'version': '1.0.0',
+              'termsOfService': '',
+              'contact': {'name': 'Development Support',
+                          'url': 'https://github.com/leedahl',
+                          'email': 'support@leedahl.com'},
+              'license': {'name': 'MIT',
+                          'url': 'https://opensource.org/license/mit'}},
+     'externalDocs': {},
+     'servers': [{'url': 'https://greeting.i7es.click',
+                  'description': 'Production server where the '
                                  'documentation and API reside.',
-                  'url': 'https://greeting.i7es.click',
                   'variables': {}}]}
 === End JSON Schema ===
 
